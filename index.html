@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="ja" data-theme="light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f5f7fa"><meta name="description" content="A fast, offline-friendly currency and unit converter."><title>CONVERT OS</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f5f7fa"><meta name="description" content="A fast, offline-friendly currency and unit converter."><title>CONVERT OS</title>
 <style>
 :root{color-scheme:light;--bg:#f5f7fa;--card:#fff;--field:#f8fafc;--text:#182437;--muted:#526176;--line:#dce3ec;--accent:#315eaa;--soft:#eaf1fc;--good:#23754b;--goodbg:#e9f7ef;--danger:#b53b42;--on:#fff;--warn:#8d5916;--warnbg:#fff4dd}:root[data-theme=dark]{color-scheme:dark;--bg:#0c1421;--card:#152031;--field:#101b2b;--text:#eef4ff;--muted:#a9b8cc;--line:#2b3a50;--accent:#87aeff;--soft:#1e3150;--good:#92dfb2;--goodbg:#183729;--danger:#ff9da1;--on:#0c1421;--warn:#ffd591;--warnbg:#34291b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:600px;margin:auto;padding:16px 16px 0}header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}h1{font-size:30px;line-height:1.15;letter-spacing:1.5px;margin:0}h2{font-size:18px;margin:0 0 8px}h3{font-size:16px;margin:0;overflow-wrap:anywhere}.sub{font-size:13px;margin:5px 0 0;color:var(--muted);line-height:1.35}.version{font-size:11px;color:var(--muted);margin-top:5px;text-align:left}.controls{display:flex;gap:6px;flex-shrink:0}button,input,select,textarea{font:inherit;color:var(--text)}button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;font-weight:600}.pill{border-radius:999px;font-size:12px;padding:8px 10px;min-height:34px;white-space:nowrap}.primary,nav button.active{background:var(--accent);color:var(--on);border-color:var(--accent)}nav,.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}nav button{font-size:12px;min-width:0;padding:8px 2px;white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}label{display:block;font-size:12px;font-weight:600;margin-bottom:3px}input,select{display:block;width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:8px;font-size:16px}input::placeholder{color:var(--muted);opacity:1}.field{min-width:0;margin-bottom:7px}.full{width:100%;min-height:44px}.muted{color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:anywhere;margin:5px 0}.danger{color:var(--danger)}a{color:var(--accent);overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);font-size:12px;font-weight:400;line-height:1.5;margin:0;padding:4px 0 max(12px,env(safe-area-inset-bottom))}[hidden]{display:none!important}button:disabled{opacity:.48;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-weight:600;font-size:13px}summary::-webkit-details-marker{display:none}summary::marker{content:''}summary::after{content:'';display:block;width:9px;height:9px;margin:-4px 3px 0 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex-shrink:0}details[open]>summary::after{transform:rotate(225deg);margin:4px 3px 0 0}details{margin:7px 0}details[open]>summary{margin-bottom:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.min{min-width:0;flex:1;overflow-wrap:anywhere}.two button,.three button{font-size:13px;padding:8px 4px}.empty{text-align:center;padding:22px 8px;color:var(--muted);font-size:14px;line-height:1.5}.searchwrap{display:flex;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden}.searchwrap input{flex:1;border:0;border-radius:0;height:42px;background:transparent}.searchwrap button{width:44px;flex-shrink:0;min-height:42px;border:0;border-left:1px solid var(--line);border-radius:0;padding:0}.result{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 10px;min-height:84px}.result output{display:block;color:var(--accent);font-weight:750;font-size:clamp(22px,7vw,32px);line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.result .result-unit{font-weight:600;font-size:13px;color:var(--muted);margin-top:3px}.pair{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:6px;align-items:end;margin-bottom:7px}.pair .field{margin:0}.swap{font-size:21px;padding:0;line-height:1}.amount{font-size:21px;font-variant-numeric:tabular-nums}.status{background:var(--field);border-radius:10px;padding:7px 9px;color:var(--muted);font-size:12px;line-height:1.4;margin:8px 0;overflow-wrap:anywhere}.status.warn{background:var(--warnbg);color:var(--warn)}.status.good{background:var(--goodbg);color:var(--good)}.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0;padding-bottom:0}.entry h3{margin-bottom:3px}.entry .row{align-items:flex-start}.entry .two{margin-top:8px}.entry-value{font-size:18px;font-weight:700;margin:4px 0;overflow-wrap:anywhere}.stack{display:flex;flex-direction:column;gap:7px}.linklike{font-size:12px}#notice{background:var(--soft);border-radius:10px;padding:8px;margin-bottom:8px;font-size:13px;overflow-wrap:anywhere}#notice.error{color:var(--danger)}#storage-warning{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px;font-size:12px;margin-bottom:8px}.settings-block{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}.settings-block:last-child{border:0;margin:0;padding:0}@media(max-width:360px){main{padding:12px 10px 0}h1{font-size:25px}.pill{padding:7px}.card{padding:10px}nav button{font-size:11px}.pair{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:4px}}
+
+.unit-select{position:relative;display:flex;align-items:center;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:5px 25px 5px 8px}.unit-select span{min-width:0;font-size:clamp(12px,3.7vw,16px);line-height:1.15;overflow-wrap:anywhere}.unit-select::before,.unit-select::after{content:"";position:absolute;right:9px;width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;pointer-events:none}.unit-select::before{top:calc(50% - 5px);transform:rotate(225deg)}.unit-select::after{top:calc(50% + 1px);transform:rotate(45deg)}.unit-select select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}.unit-select:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#result a{color:inherit!important;text-decoration:none!important;pointer-events:none}
 </style>
 </head>
-<body><main><header><div><h1>CONVERT OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.0</div></div><div class="controls"><button class="pill" id="lang">EN</button><button class="pill" id="theme">ダーク</button></div></header><nav id="nav" aria-label="Navigation"></nav><div id="storage-warning" role="alert" hidden></div><div id="notice" role="status" hidden></div><div id="screen"></div><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 30</div><div>Build. Learn. Repeat.</div></footer></main>
+<body><main><header><div><h1>CONVERT OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.1</div></div><div class="controls"><button class="pill" id="lang">EN</button><button class="pill" id="theme">ダーク</button></div></header><nav id="nav" aria-label="Navigation"></nav><div id="storage-warning" role="alert" hidden></div><div id="notice" role="status" hidden></div><div id="screen"></div><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 30</div><div>Build. Learn. Repeat.</div></footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='convert-os-v1', VERSION='1.0.0', MAX=1e15, MAX_HISTORY=200, MAX_FAV=100;
+const KEY='convert-os-v1', VERSION='1.0.1', MAX=1e15, MAX_HISTORY=200, MAX_FAV=100;
 const CURRENCIES=[
  ['PHP','フィリピンペソ','Philippine peso'],['JPY','日本円','Japanese yen'],['USD','米ドル','US dollar'],['EUR','ユーロ','Euro'],['GBP','英ポンド','British pound'],['AUD','豪ドル','Australian dollar'],['CAD','カナダドル','Canadian dollar'],['KRW','韓国ウォン','South Korean won'],['CNY','中国人民元','Chinese yuan'],['HKD','香港ドル','Hong Kong dollar'],['SGD','シンガポールドル','Singapore dollar'],['TWD','台湾ドル','Taiwan dollar'],['THB','タイバーツ','Thai baht'],['MYR','マレーシアリンギット','Malaysian ringgit'],['IDR','インドネシアルピア','Indonesian rupiah'],['VND','ベトナムドン','Vietnamese dong'],['INR','インドルピー','Indian rupee'],['CHF','スイスフラン','Swiss franc'],['NZD','NZドル','New Zealand dollar']
 ].map(([id,ja,en])=>({id,ja,en}));
@@ -55,6 +58,23 @@ const showTime=x=>new Intl.DateTimeFormat(locale(),{dateStyle:'medium',timeStyle
 function numberText(n,precision=10){if(!finite(n))return '—';if(Object.is(n,-0))n=0;const a=Math.abs(n);if(a!==0&&(a<1e-6||a>=1e12))return n.toExponential(6).replace(/\.?(0+)(?=e)/,'');return new Intl.NumberFormat(locale(),{maximumSignificantDigits:precision,maximumFractionDigits:10}).format(n)}
 function valueText(n,cat,id){if(cat!=='currency')return numberText(n);try{return new Intl.NumberFormat(locale(),{style:'currency',currency:id,minimumFractionDigits:0,maximumFractionDigits:Math.max(2,new Intl.NumberFormat(locale(),{style:'currency',currency:id}).resolvedOptions().maximumFractionDigits)}).format(n)}catch{return numberText(n)}}
 function parseAmount(raw){const s=String(raw).trim().replaceAll('，',',').replaceAll('−','-').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace('．','.');if(!s)return null;if(!/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s))return NaN;const v=Number(s.replaceAll(',',''));return finite(v)?v:NaN}
+
+function groupAmountText(raw){
+ const normalized=String(raw).replaceAll('，',',').replaceAll('−','-').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replaceAll('．','.');
+ const plain=normalized.replaceAll(',','');
+ // Preserve transitional input (sign, decimal point) and scientific notation.
+ if(!/^[+-]?\d*(?:\.\d*)?$/.test(plain))return normalized;
+ const m=plain.match(/^([+-]?)(\d*)(.*)$/);
+ return m[1]+m[2].replace(/\B(?=(\d{3})+(?!\d))/g,',')+m[3];
+}
+function groupAmountField(el){
+ const raw=el.value, next=groupAmountText(raw);
+ if(raw===next)return next;
+ const start=el.selectionStart??raw.length,end=el.selectionEnd??start;
+ const map=pos=>{const prefix=raw.slice(0,pos).replaceAll(',','').replaceAll('，','').length;if(!prefix)return 0;let count=0;for(let i=0;i<next.length;i++){if(next[i]!==',')count++;if(count===prefix)return i+1}return next.length};
+ el.value=next;try{el.setSelectionRange(map(start),map(end))}catch{}return next;
+}
+
 function rateFor(p){if(p.from===p.to)return {rate:1,source:'identity'};
  const direct=state.manual[pairKey(p)],reverse=state.manual[p.to+'|'+p.from];
  if(direct)return {rate:direct.rate,source:'manual',rateAt:direct.at};
@@ -82,6 +102,7 @@ async function refreshRates(force=false){
 }
 function options(list,selected){return list.map(([v,l])=>'<option value="'+esc(v)+'" '+(v===selected?'selected':'')+'>'+esc(l)+'</option>').join('')}
 function unitOptions(cat,id){return options(CATEGORIES[cat].units.map(u=>[u.id,labelUnit(cat,u.id)]),id)}
+function unitPicker(cat,id,field){return '<div class="unit-select"><span aria-hidden="true">'+esc(id)+'</span><select id="'+field+'">'+unitOptions(cat,id)+'</select></div>'}
 function statusHTML(p,info){if(p.cat!=='currency')return '';
  const status=refreshing?t('レート取得中…','Fetching rates…'):rateStatus==='failed'?t('通信に失敗しました。','Connection failed.'):!navigator.onLine?t('オフライン。','Offline.'):'';
  let content='',cls='';
@@ -104,16 +125,236 @@ function updateResult(){if(tab!=='convert'||!$('result'))return;const p=state.pa
  if($('copy-result'))$('copy-result').disabled=!out;
  if($('favorite')){$('favorite').textContent=state.favorites.some(f=>same(f,p))?t('★ 登録済み','★ Saved'):t('☆ お気に入り','☆ Favorite');$('favorite').setAttribute('aria-pressed',String(state.favorites.some(f=>same(f,p))))}
 }
-function renderConvert(){const p=state.pair;return '<section class="card"><h2>'+t('換算する','Convert')+'</h2><div class="field"><label for="category">'+t('カテゴリー','Category')+'</label><select id="category">'+options(Object.entries(CATEGORIES).map(([k,c])=>[k,t(c.ja,c.en)]),p.cat)+'</select></div><div class="pair"><div class="field"><label for="from">'+t('換算元','From')+'</label><select id="from">'+unitOptions(p.cat,p.from)+'</select></div><button type="button" class="swap" id="swap" aria-label="'+t('換算方向を入れ替え','Swap conversion direction')+'">⇄</button><div class="field"><label for="to">'+t('換算先','To')+'</label><select id="to">'+unitOptions(p.cat,p.to)+'</select></div></div><div class="field"><label for="amount">'+t('数値','Amount')+'</label><input id="amount" class="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="32" placeholder="'+t('例：1,000','e.g. 1,000')+'" value="'+esc(amountText)+'"></div><p id="amount-error" class="muted danger" role="alert" hidden></p><div class="result"><div class="muted">'+t('換算結果','Result')+'</div><output id="result" aria-live="polite">—</output><div id="result-unit" class="result-unit"></div></div><div id="rate-status"></div><div class="three"><button id="favorite"></button><button id="copy-result">'+t('コピー','Copy')+'</button><button class="primary" id="save-history">'+t('履歴に保存','Save history')+'</button></div>'+(p.cat==='currency'?'<div style="margin-top:8px"><button id="refresh" class="full">'+t('レートを更新','Refresh rates')+'</button><details id="manual" '+(manualOpen?'open':'')+'><summary>'+t('手動レート（任意）','Manual rate (optional)')+'</summary><div class="field"><label for="manual-rate">1 '+esc(p.from)+' = '+esc(p.to)+'</label><input id="manual-rate" type="text" inputmode="decimal" maxlength="32" placeholder="'+t('例：2.5','e.g. 2.5')+'" '+(p.from===p.to?'disabled':'')+'></div><button class="full primary" id="manual-save" '+(p.from===p.to?'disabled':'')+'>'+t('手動レートを保存','Save manual rate')+'</button><button class="full" style="margin-top:6px" id="manual-clear" '+(!state.manual[pairKey(p)]&&!state.manual[p.to+'|'+p.from]?'disabled':'')+'>'+t('手動レートを解除','Clear manual rate')+'</button><p class="muted">'+t('実際の両替レートなどを入力できます。設定中は手動レートが優先されます。','Enter your actual exchange rate if needed. Manual rates take priority until cleared.')+'</p></details><p class="muted">'+t('参考為替レートです。実際の両替・決済価格や手数料とは異なります。','Reference rates, not live trading quotes or actual payment/exchange rates. Fees may differ.')+'</p></div>':'')+'</section>'}
+function renderConvert(){const p=state.pair;return '<section class="card"><h2>'+t('換算する','Convert')+'</h2><div class="field"><label for="category">'+t('カテゴリー','Category')+'</label><select id="category">'+options(Object.entries(CATEGORIES).map(([k,c])=>[k,t(c.ja,c.en)]),p.cat)+'</select></div><div class="pair"><div class="field"><label for="from">'+t('換算元','From')+'</label>'+unitPicker(p.cat,p.from,'from')+'</div><button type="button" class="swap" id="swap" aria-label="'+t('換算方向を入れ替え','Swap conversion direction')+'">⇄</button><div class="field"><label for="to">'+t('換算先','To')+'</label>'+unitPicker(p.cat,p.to,'to')+'</div></div><div class="field"><label for="amount">'+t('数値','Amount')+'</label><input id="amount" class="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="32" placeholder="'+t('例：1,000','e.g. 1,000')+'" value="'+esc(groupAmountText(amountText))+'"></div><p id="amount-error" class="muted danger" role="alert" hidden></p><div class="result"><div class="muted">'+t('換算結果','Result')+'</div><output id="result" aria-live="polite">—</output><div id="result-unit" class="result-unit"></div></div><div id="rate-status"></div><div class="three"><button id="favorite"></button><button id="copy-result">'+t('コピー','Copy')+'</button><button class="primary" id="save-history">'+t('履歴に保存','Save history')+'</button></div>'+(p.cat==='currency'?'<div style="margin-top:8px"><button id="refresh" class="full">'+t('レートを更新','Refresh rates')+'</button><details id="manual" '+(manualOpen?'open':'')+'><summary>'+t('手動レート（任意）','Manual rate (optional)')+'</summary><div class="field"><label for="manual-rate">1 '+esc(p.from)+' = '+esc(p.to)+'</label><input id="manual-rate" type="text" inputmode="decimal" maxlength="32" placeholder="'+t('例：2.5','e.g. 2.5')+'" '+(p.from===p.to?'disabled':'')+'></div><button class="full primary" id="manual-save" '+(p.from===p.to?'disabled':'')+'>'+t('手動レートを保存','Save manual rate')+'</button><button class="full" style="margin-top:6px" id="manual-clear" '+(!state.manual[pairKey(p)]&&!state.manual[p.to+'|'+p.from]?'disabled':'')+'>'+t('手動レートを解除','Clear manual rate')+'</button><p class="muted">'+t('実際の両替レートなどを入力できます。設定中は手動レートが優先されます。','Enter your actual exchange rate if needed. Manual rates take priority until cleared.')+'</p></details><p class="muted">'+t('参考為替レートです。実際の両替・決済価格や手数料とは異なります。','Reference rates, not live trading quotes or actual payment/exchange rates. Fees may differ.')+'</p></div>':'')+'</section>'}
 function changePair(p){state.pair=p;persist();manualOpen=false;render();if(p.cat==='currency')refreshRates()}
 function bindConvert(){const p=state.pair;$('category').onchange=e=>{let cat=e.target.value,[from,to]=CATEGORIES[cat].default;changePair({cat,from,to})};$('from').onchange=e=>changePair({...p,from:e.target.value});$('to').onchange=e=>changePair({...p,to:e.target.value});$('swap').onclick=()=>{const n=parseAmount(amountText),out=n===null?null:convert(p,n);if(out)amountText=String(Number(out.result.toPrecision(12)));changePair({...p,from:p.to,to:p.from})};
- $('amount').oninput=e=>{amountText=e.target.value;updateResult()};$('favorite').onclick=()=>{const i=state.favorites.findIndex(f=>same(f,p));if(i>=0){state.favorites.splice(i,1);msg('お気に入りから削除しました。','Favorite removed.')}else{if(state.favorites.length>=MAX_FAV){msg('登録上限に達しました。','Favorite limit reached.',true);return}state.favorites.unshift({...p});msg('お気に入りに登録しました。','Favorite added.')}persist();updateResult()};
+ $('amount').oninput=e=>{amountText=e.isComposing?e.target.value:groupAmountField(e.target);updateResult()};$('amount').oncompositionend=e=>{amountText=groupAmountField(e.target);updateResult()};$('favorite').onclick=()=>{const i=state.favorites.findIndex(f=>same(f,p));if(i>=0){state.favorites.splice(i,1);msg('お気に入りから削除しました。','Favorite removed.')}else{if(state.favorites.length>=MAX_FAV){msg('登録上限に達しました。','Favorite limit reached.',true);return}state.favorites.unshift({...p});msg('お気に入りに登録しました。','Favorite added.')}persist();updateResult()};
  $('copy-result').onclick=async()=>{const out=convert(p,parseAmount(amountText));if(!out)return;const val=valueText(out.result,p.cat,p.to)+' '+p.to;try{await navigator.clipboard.writeText(val);msg('コピーしました。','Copied.')}catch{msg('コピーできませんでした。','Could not copy.',true)}};
  $('save-history').onclick=()=>{const n=parseAmount(amountText),out=convert(p,n);if(!out)return;state.history.unshift({...p,amount:n,...out,at:Date.now()});state.history=state.history.slice(0,MAX_HISTORY);if(persist())msg('履歴に保存しました。','Saved to history.');else msg('端末内保存に失敗しました。','Could not persist history.',true)};
- if($('refresh')){$('refresh').onclick=()=>refreshRates(true);$('manual').ontoggle=()=>{if($('manual'))manualOpen=$('manual').open};$('manual-save').onclick=()=>{const rate=parseAmount($('manual-rate').value);if(p.from===p.to||!positive(rate)||rate>MAX||rate<1/MAX){msg('有効な正のレートを入力してください。','Enter a valid positive rate.',true);return}delete state.manual[p.to+'|'+p.from];state.manual[pairKey(p)]={rate,at:Date.now()};persist();manualOpen=true;render();msg('手動レートを設定しました。','Manual rate set.')};$('manual-clear').onclick=()=>{delete state.manual[pairKey(p)];delete state.manual[p.to+'|'+p.from];persist();manualOpen=true;render();msg('手動レートを解除しました。','Manual rate cleared.')}}updateResult()}
+ if($('refresh')){$('refresh').onclick=()=>refreshRates(true);$('manual-rate').oninput=e=>{if(!e.isComposing)groupAmountField(e.target)};$('manual-rate').oncompositionend=e=>groupAmountField(e.target);$('manual').ontoggle=()=>{if($('manual'))manualOpen=$('manual').open};$('manual-save').onclick=()=>{const rate=parseAmount($('manual-rate').value);if(p.from===p.to||!positive(rate)||rate>MAX||rate<1/MAX){msg('有効な正のレートを入力してください。','Enter a valid positive rate.',true);return}delete state.manual[p.to+'|'+p.from];state.manual[pairKey(p)]={rate,at:Date.now()};persist();manualOpen=true;render();msg('手動レートを設定しました。','Manual rate set.')};$('manual-clear').onclick=()=>{delete state.manual[pairKey(p)];delete state.manual[p.to+'|'+p.from];persist();manualOpen=true;render();msg('手動レートを解除しました。','Manual rate cleared.')}}updateResult()}
 function listHeader(name,sub){return '<section class="card"><h2>'+name+'</h2><p class="muted">'+sub+'</p><div class="searchwrap"><input type="search" id="search" value="'+esc(query)+'" placeholder="'+t('検索','Search')+'" aria-label="'+t('検索','Search')+'"><button id="clear-search" aria-label="'+t('検索をクリア','Clear search')+'">×</button></div></section>'}
 function displayPair(p){return esc(p.from)+' → '+esc(p.to)}
-function matches(p){let q=query.trim().toLocaleLowerCase();return !q||[p.from,p.to,labelUnit(p.cat,p.from),labelUnit(p.cat,p.to),CATEGORIES[p.cat].ja,CATEGORIES[p.cat].en].join(' ').toLocaleLowerCase().includes(q)}
+function normalize(value){
+return String(value||"")
+.normalize("NFKC")
+.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.normalize("NFC")
+.toLowerCase()
+.trim();
+}
+
+const romajiMap={
+"あ":"a","い":"i","う":"u","え":"e","お":"o",
+"か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko",
+"さ":"sa","し":"shi","す":"su","せ":"se","そ":"so",
+"た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to",
+"な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no",
+"は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho",
+"ま":"ma","み":"mi","む":"mu","め":"me","も":"mo",
+"や":"ya","ゆ":"yu","よ":"yo",
+"ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro",
+"わ":"wa","を":"wo","ん":"n",
+"が":"ga","ぎ":"gi","ぐ":"gu","げ":"ge","ご":"go",
+"ざ":"za","じ":"ji","ず":"zu","ぜ":"ze","ぞ":"zo",
+"だ":"da","ぢ":"ji","づ":"zu","で":"de","ど":"do",
+"ば":"ba","び":"bi","ぶ":"bu","べ":"be","ぼ":"bo",
+"ぱ":"pa","ぴ":"pi","ぷ":"pu","ぺ":"pe","ぽ":"po",
+"ゔ":"vu",
+"ぁ":"a","ぃ":"i","ぅ":"u","ぇ":"e","ぉ":"o",
+"ゃ":"ya","ゅ":"yu","ょ":"yo",
+"きゃ":"kya","きゅ":"kyu","きょ":"kyo",
+"ぎゃ":"gya","ぎゅ":"gyu","ぎょ":"gyo",
+"しゃ":"sha","しゅ":"shu","しょ":"sho",
+"じゃ":"ja","じゅ":"ju","じょ":"jo",
+"ちゃ":"cha","ちゅ":"chu","ちょ":"cho",
+"にゃ":"nya","にゅ":"nyu","にょ":"nyo",
+"ひゃ":"hya","ひゅ":"hyu","ひょ":"hyo",
+"びゃ":"bya","びゅ":"byu","びょ":"byo",
+"ぴゃ":"pya","ぴゅ":"pyu","ぴょ":"pyo",
+"みゃ":"mya","みゅ":"myu","みょ":"myo",
+"りゃ":"rya","りゅ":"ryu","りょ":"ryo",
+"ふぁ":"fa","ふぃ":"fi","ふぇ":"fe","ふぉ":"fo",
+"てぃ":"ti","でぃ":"di","とぅ":"tu","どぅ":"du",
+"うぃ":"wi","うぇ":"we","うぉ":"wo",
+"しぇ":"she","じぇ":"je","ちぇ":"che",
+"つぁ":"tsa","つぃ":"tsi","つぇ":"tse","つぉ":"tso",
+"ゔぁ":"va","ゔぃ":"vi","ゔぇ":"ve","ゔぉ":"vo",
+"くぁ":"kwa","くぃ":"kwi","くぇ":"kwe","くぉ":"kwo"
+};
+
+function romanize(value){
+const s=normalize(value);
+let result="";
+let doubled=false;
+
+for(let i=0;i<s.length;i++){
+const char=s[i];
+
+if(char==="っ"){
+doubled=true;
+continue;
+}
+
+if(char==="ー"){
+const vowel=result.match(/[aeiou]$/);
+if(vowel)result+=vowel[0];
+continue;
+}
+
+const pair=s.slice(i,i+2);
+let next;
+
+if(romajiMap[pair]){
+next=romajiMap[pair];
+i++;
+}else{
+next=romajiMap[char]||char;
+}
+
+if(doubled){
+if(next.startsWith("ch"))result+="t";
+else if(/^[a-z]/.test(next))result+=next[0];
+doubled=false;
+}
+
+result+=next;
+}
+
+return result;
+}
+
+function romanVariants(value){
+const r=romanize(value);
+const simplified=r
+.replace(/ou/g,"o")
+.replace(/oo/g,"o")
+.replace(/uu/g,"u")
+.replace(/aa/g,"a")
+.replace(/ee/g,"e")
+.replace(/ii/g,"i");
+
+return [
+r,
+simplified,
+r.replace(/shi/g,"si").replace(/chi/g,"ti").replace(/tsu/g,"tu").replace(/fu/g,"hu"),
+r.replace(/sha/g,"sya").replace(/shu/g,"syu").replace(/sho/g,"syo").replace(/cha/g,"tya").replace(/chu/g,"tyu").replace(/cho/g,"tyo")
+];
+}
+
+function compact(value){
+return normalize(value).replace(/[\s\-・'’.,]/g,"");
+}
+
+function prepareFields(values){
+const fields=new Set();
+
+for(const raw of values){
+if(!raw)continue;
+const n=normalize(raw);
+if(!n)continue;
+
+fields.add(n);
+fields.add(compact(n));
+
+for(const part of n.split(/\s+/)){
+if(part)fields.add(part);
+}
+
+for(const variant of romanVariants(n)){
+if(!variant)continue;
+fields.add(variant);
+fields.add(compact(variant));
+
+for(const part of variant.split(/\s+/)){
+if(part)fields.add(part);
+}
+}
+}
+
+return [...fields];
+}
+
+
+const CATEGORY_ALIASES={
+ currency:'つうか|かわせ|りょうがえ|為替|両替|外貨|お金|おかね|money|exchange rate|foreign currency|forex',
+ length:'ながさ|距離|きょり|distance|length',
+ mass:'じゅうりょう|おもさ|重さ|質量|しつりょう|mass|weight',
+ temperature:'おんど|気温|きおん|temperature',
+ volume:'ようりょう|体積|たいせき|容積|ようせき|volume|capacity',
+ area:'めんせき|広さ|ひろさ|area',
+ speed:'そくど|速さ|はやさ|時速|じそく|speed|velocity'
+};
+const UNIT_ALIASES={
+ 'PHP':'ふぃりぴんぺそ|ぺそ|Philippines|Philippine pesos|peso|pesos|₱|フィリピン',
+ 'JPY':'にほんえん|えん|円|日本|Japan|yen|¥|￥',
+ 'USD':'べいどる|米国|アメリカ|米ドル|ドル|US|USA|dollar|dollars|$',
+ 'EUR':'ゆーろ|欧州|おうしゅう|Europe|Euro|euros|€',
+ 'GBP':'えいぽんど|ぽんど|英国|えいこく|イギリス|UK|British|pound|pounds|sterling|£',
+ 'AUD':'ごうどる|オーストラリア|豪州|ごうしゅう|Australia|Australian dollars|A$',
+ 'CAD':'かなだどる|カナダ|Canada|Canadian dollars|C$',
+ 'KRW':'かんこくうぉん|うぉん|韓国|かんこく|Korea|won|₩',
+ 'CNY':'ちゅうごくじんみんげん|じんみんげん|げん|元|中国|ちゅうごく|China|yuan|renminbi|RMB|人民币|¥',
+ 'HKD':'ほんこんどる|香港|ほんこん|Hong Kong|Hong Kong dollars|HK$',
+ 'SGD':'しんがぽーるどる|シンガポール|Singapore|Singapore dollars|S$',
+ 'TWD':'たいわんどる|台湾|たいわん|Taiwan|New Taiwan dollar|NT$',
+ 'THB':'たいばーつ|ばーつ|タイ|Thailand|baht|฿',
+ 'MYR':'まれーしありんぎっと|りんぎっと|マレーシア|Malaysia|ringgit|RM',
+ 'IDR':'いんどねしあるぴあ|るぴあ|インドネシア|Indonesia|rupiah|Rp',
+ 'VND':'べとなむどん|どん|ベトナム|Vietnam|dong|đ|₫',
+ 'INR':'いんどるぴー|るぴー|インド|India|rupee|rupees|₹',
+ 'CHF':'すいすふらん|ふらん|スイス|Switzerland|franc|francs',
+ 'NZD':'にゅーじーらんどどる|ニュージーランド|New Zealand|New Zealand dollars|NZ$',
+ 'mm':'みりめーとる|ミリ|millimetre|millimeters|millimetres',
+ 'cm':'せんちめーとる|センチ|centimetre|centimeters|centimetres',
+ 'm':'めーとる|metre|meters|metres',
+ 'km':'きろめーとる|キロ|kilometre|kilometers|kilometres',
+ 'in':'いんち|inch|inches|″',
+ 'ft':'ふぃーと|ふっと|foot|feet|′',
+ 'yd':'やーど|yard|yards',
+ 'mi':'まいる|mile|miles',
+ 'mg':'みりぐらむ|milligrams',
+ 'g':'ぐらむ|gram|grams',
+ 'kg':'きろぐらむ|キロ|kilogram|kilograms|kilo|kilos',
+ 't':'とん|ton|tons|tonne|tonnes',
+ 'oz':'おんす|ounce|ounces',
+ 'lb':'ぽんど|pound|pounds|lbs',
+ '°C':'せっし|せし|度|ど|摂氏温度|せっしおんど|セルシウス|celsius|centigrade|℃|C',
+ '°F':'かし|華氏温度|かしおんど|ファーレンハイト|fahrenheit|℉|F',
+ 'K':'けるびん|kelvin|kelvins',
+ 'mL':'みりりっとる|ミリリットル|cc|㏄|millilitre|milliliters|millilitres',
+ 'L':'りっとる|liter|litre|liters|litres',
+ 'm³':'りっぽうめーとる|立方米|りゅうべい|m3|m^3|cubic metre|cubic meters',
+ 'tsp (US)':'こさじ|小匙|teaspoon|teaspoons|tsp',
+ 'tbsp (US)':'おおさじ|大匙|tablespoon|tablespoons|tbsp',
+ 'fl oz (US)':'えきりょうおんす|fluid ounces|fl oz|floz',
+ 'cup (US)':'かっぷ|カップ|cups|cup',
+ 'gal (US)':'がろん|米ガロン|べいがろん|gallon|gallons|gal|US gallon',
+ 'gal (UK)':'がろん|英ガロン|えいがろん|gallon|gallons|gal|UK gallon|imperial gallon',
+ 'cm²':'へいほうせんちめーとる|平方センチ|cm2|cm^2|square centimetre|square centimeters',
+ 'm²':'へいほうめーとる|平米|へいべい|m2|m^2|sqm|square metre|square meters',
+ 'km²':'へいほうきろめーとる|平方キロ|km2|km^2|square kilometre|square kilometers',
+ 'ha':'へくたーる|hectare|hectares',
+ 'ft²':'へいほうふぃーと|平方フィート|ft2|ft^2|sqft|square foot|square feet',
+ 'acre':'えーかー|acres',
+ '坪':'つぼ|tsubo',
+ 'm/s':'めーとるまいびょう|秒速|びょうそく|mps|metre per second|meters per second',
+ 'km/h':'きろめーとるまいじ|時速|じそく|キロ毎時|kph|kmh|kmph|kilometres per hour|kilometers per hour',
+ 'mph':'まいるまいじ|マイル毎時|miles per hour|mile per hour|mi/h',
+ 'kn':'のっと|knot|knots|kt|kts'
+};
+const searchFieldsByCategory=new Map(Object.entries(CATEGORIES).map(([cat,c])=>[cat,prepareFields([cat,c.ja,c.en,...(CATEGORY_ALIASES[cat]||'').split('|')])]));
+const searchFieldsByUnit=new Map(Object.entries(CATEGORIES).flatMap(([cat,c])=>c.units.map(u=>[cat+'|'+u.id,prepareFields([u.id,u.ja,u.en,...(UNIT_ALIASES[u.id]||'').split('|')])])));
+function matches(p){
+ const q=normalize(query);if(!q)return true;
+ const fields=[...searchFieldsByCategory.get(p.cat),...searchFieldsByUnit.get(p.cat+'|'+p.from),...searchFieldsByUnit.get(p.cat+'|'+p.to)];
+ const compacted=compact(q);
+ if(fields.some(f=>f.includes(q)||(compacted&&f.includes(compacted))))return true;
+ const tokens=q.split(/\s+/).filter(Boolean);
+ return tokens.length>1&&tokens.every(token=>{const k=compact(token);return fields.some(f=>f.includes(token)||(k&&f.includes(k)))});
+}
+
 function renderList(){const isFav=tab==='favorites';return listHeader(isFav?t('お気に入り','Favorites'):t('履歴','History'),isFav?t('よく使う換算ペアをワンタップで開く。','Open frequently used conversion pairs.'):t('保存した換算結果を確認できます。最大200件。','Review saved conversions. Up to 200 entries.'))+'<section class="card" id="entries"></section>'+(!isFav&&state.history.length?'<button class="full danger" id="clear-history">'+t('履歴をすべて削除','Clear all history')+'</button>':'')}
 function updateEntries(){let isFav=tab==='favorites',arr=isFav?state.favorites:state.history;const html=arr.map((p,i)=>({p,i})).filter(({p})=>matches(p)).map(({p,i})=>'<article class="entry"><div class="row"><div class="min"><h3>'+displayPair(p)+'</h3><p class="muted">'+esc(t(CATEGORIES[p.cat].ja,CATEGORIES[p.cat].en))+'</p></div>'+(isFav?'':'<span class="muted">'+esc(showTime(p.at))+'</span>')+'</div>'+(!isFav?'<p class="entry-value">'+esc(numberText(p.amount))+' '+esc(p.from)+' = '+esc(valueText(p.result,p.cat,p.to))+' '+esc(p.to)+'</p>'+(p.source==='reference'?'<p class="muted">'+t('参考レート','Reference rate')+' · '+esc(showDate(p.date))+'</p>':p.source==='manual'?'<p class="muted">'+t('手動レート','Manual rate')+' · '+esc(numberText(p.rate,12))+'</p>':''):'')+'<div class="two"><button class="primary" data-open="'+i+'">'+(isFav?t('換算する','Convert'):t('再換算する','Convert again'))+'</button><button class="danger" data-delete="'+i+'">'+t('削除','Delete')+'</button></div></article>').join('');
  $('entries').innerHTML=html||'<p class="empty">'+(arr.length?t('一致する項目がありません。','No matching entries.'):isFav?t('換算画面からお気に入りを追加してください。','Add a favorite from the converter.'):t('保存された換算はありません。','No saved conversions yet.'))+'</p>';
