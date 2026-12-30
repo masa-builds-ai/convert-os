@@ -8,13 +8,25 @@
 
 .unit-select{position:relative;display:flex;align-items:center;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:5px 25px 5px 8px}.unit-select span{min-width:0;font-size:clamp(12px,3.7vw,16px);line-height:1.15;overflow-wrap:anywhere}.unit-select::before,.unit-select::after{content:"";position:absolute;right:9px;width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;pointer-events:none}.unit-select::before{top:calc(50% - 5px);transform:rotate(225deg)}.unit-select::after{top:calc(50% + 1px);transform:rotate(45deg)}.unit-select select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}.unit-select:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 #result a{color:inherit!important;text-decoration:none!important;pointer-events:none}
+.currency-picker{width:100%;font-weight:400;text-align:left}
+.currency-dialog{position:fixed;inset:auto;top:var(--picker-center,50%);left:50%;transform:translate(-50%,-50%);margin:0;width:min(560px,calc(100% - 24px));height:min(540px,calc(var(--picker-vh,100vh) - 24px));max-height:none;max-width:none;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);overflow:hidden;gap:8px}
+.currency-dialog[open]{display:flex;flex-direction:column}
+.currency-dialog::backdrop{background:rgba(0,0,0,.56)}
+.currency-dialog h2{margin:0}
+.currency-dialog .searchwrap{flex-shrink:0}
+.currency-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:3px}
+.currency-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;border-radius:8px;background:transparent;padding:9px 8px;text-align:left;font-size:14px;font-weight:400;line-height:1.35;min-height:44px}
+.currency-choice span:first-child{min-width:0;overflow-wrap:anywhere}
+.currency-choice[aria-current="true"]{background:var(--soft);font-weight:600;color:var(--accent)}
+.currency-choice .check{flex-shrink:0}
+.currency-dialog #currency-cancel{flex-shrink:0}
 </style>
 </head>
-<body><main><header><div><h1>CONVERT OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.3</div></div><div class="controls"><button class="pill" id="lang">EN</button><button class="pill" id="theme">ダーク</button></div></header><nav id="nav" aria-label="Navigation"></nav><div id="storage-warning" role="alert" hidden></div><div id="notice" role="status" hidden></div><div id="screen"></div><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 30</div><div>Build. Learn. Repeat.</div></footer></main>
+<body><main><header><div><h1>CONVERT OS</h1><div class="sub" id="subtitle"></div><div class="version">v1.0.4</div></div><div class="controls"><button class="pill" id="lang">EN</button><button class="pill" id="theme">ダーク</button></div></header><nav id="nav" aria-label="Navigation"></nav><div id="storage-warning" role="alert" hidden></div><div id="notice" role="status" hidden></div><div id="screen"></div><footer><div>Built on iPhone</div><div>100 Days of Building — DAY 30</div><div>Build. Learn. Repeat.</div></footer></main><dialog class="currency-dialog" id="currency-dialog" aria-labelledby="currency-title"></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='convert-os-v1', VERSION='1.0.3', MAX=1e15, MAX_HISTORY=200, MAX_FAV=100;
+const KEY='convert-os-v1', VERSION='1.0.4', MAX=1e15, MAX_HISTORY=200, MAX_FAV=100;
 const CURRENCIES=[
  ["JPY","日本円","Japanese yen"],
  ["USD","米ドル","US dollar"],
@@ -265,7 +277,7 @@ async function refreshRates(force=false){
 }
 function options(list,selected){return list.map(([v,l])=>'<option value="'+esc(v)+'" '+(v===selected?'selected':'')+'>'+esc(l)+'</option>').join('')}
 function unitOptions(cat,id){return options(CATEGORIES[cat].units.map(u=>[u.id,labelUnit(cat,u.id)]),id)}
-function unitPicker(cat,id,field){return '<div class="unit-select"><span aria-hidden="true">'+esc(id)+'</span><select id="'+field+'">'+unitOptions(cat,id)+'</select></div>'}
+function unitPicker(cat,id,field){if(cat==='currency')return '<button type="button" class="unit-select currency-picker" id="'+field+'" aria-haspopup="dialog" aria-label="'+esc((field==='from'?t('換算元','From'):t('換算先','To'))+': '+labelUnit(cat,id))+'"><span aria-hidden="true">'+esc(id)+'</span></button>';return '<div class="unit-select"><span aria-hidden="true">'+esc(id)+'</span><select id="'+field+'">'+unitOptions(cat,id)+'</select></div>'}
 function statusHTML(p,info){if(p.cat!=='currency')return '';
  const status=refreshing?t('レート取得中…','Fetching rates…'):rateStatus==='failed'?t('通信に失敗しました。','Connection failed.'):!navigator.onLine?t('オフライン。','Offline.'):'';
  let content='',cls='';
@@ -290,7 +302,7 @@ function updateResult(){if(tab!=='convert'||!$('result'))return;const p=state.pa
 }
 function renderConvert(){const p=state.pair;return '<section class="card"><h2>'+t('換算する','Convert')+'</h2><div class="field"><label for="category">'+t('カテゴリー','Category')+'</label><select id="category">'+options(Object.entries(CATEGORIES).map(([k,c])=>[k,t(c.ja,c.en)]),p.cat)+'</select></div><div class="pair"><div class="field"><label for="from">'+t('換算元','From')+'</label>'+unitPicker(p.cat,p.from,'from')+'</div><button type="button" class="swap" id="swap" aria-label="'+t('換算方向を入れ替え','Swap conversion direction')+'">⇄</button><div class="field"><label for="to">'+t('換算先','To')+'</label>'+unitPicker(p.cat,p.to,'to')+'</div></div><div class="field"><label for="amount">'+t('数値','Amount')+'</label><input id="amount" class="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="32" placeholder="'+t('例：1,000','e.g. 1,000')+'" value="'+esc(groupAmountText(amountText))+'"></div><p id="amount-error" class="muted danger" role="alert" hidden></p><div class="result"><div class="muted">'+t('換算結果','Result')+'</div><output id="result" aria-live="polite">—</output><div id="result-unit" class="result-unit"></div></div><div id="rate-status"></div><div class="three"><button id="favorite"></button><button id="copy-result">'+t('コピー','Copy')+'</button><button class="primary" id="save-history">'+t('履歴に保存','Save history')+'</button></div>'+(p.cat==='currency'?'<div style="margin-top:8px"><button id="refresh" class="full">'+t('レートを更新','Refresh rates')+'</button><details id="manual" '+(manualOpen?'open':'')+'><summary>'+t('手動レート（任意）','Manual rate (optional)')+'</summary><div class="field"><label for="manual-rate">1 '+esc(p.from)+' = '+esc(p.to)+'</label><input id="manual-rate" type="text" inputmode="decimal" maxlength="32" placeholder="'+t('例：2.5','e.g. 2.5')+'" '+(p.from===p.to?'disabled':'')+'></div><button class="full primary" id="manual-save" '+(p.from===p.to?'disabled':'')+'>'+t('手動レートを保存','Save manual rate')+'</button><button class="full" style="margin-top:6px" id="manual-clear" '+(!state.manual[pairKey(p)]&&!state.manual[p.to+'|'+p.from]?'disabled':'')+'>'+t('手動レートを解除','Clear manual rate')+'</button><p class="muted">'+t('実際の両替レートなどを入力できます。設定中は手動レートが優先されます。','Enter your actual exchange rate if needed. Manual rates take priority until cleared.')+'</p></details><p class="muted">'+t('参考為替レートです。実際の両替・決済価格や手数料とは異なります。','Reference rates, not live trading quotes or actual payment/exchange rates. Fees may differ.')+'</p></div>':'')+'</section>'}
 function changePair(p){state.pair=p;persist();manualOpen=false;render();if(p.cat==='currency')refreshRates()}
-function bindConvert(){const p=state.pair;$('category').onchange=e=>{let cat=e.target.value,[from,to]=CATEGORIES[cat].default;changePair({cat,from,to})};$('from').onchange=e=>changePair({...p,from:e.target.value});$('to').onchange=e=>changePair({...p,to:e.target.value});$('swap').onclick=()=>{const n=parseAmount(amountText),out=n===null?null:convert(p,n);if(out)amountText=String(Number(out.result.toPrecision(12)));changePair({...p,from:p.to,to:p.from})};
+function bindConvert(){const p=state.pair;$('category').onchange=e=>{let cat=e.target.value,[from,to]=CATEGORIES[cat].default;changePair({cat,from,to})};if(p.cat==='currency'){$('from').onclick=()=>openCurrencyPicker('from');$('to').onclick=()=>openCurrencyPicker('to')}else{$('from').onchange=e=>changePair({...p,from:e.target.value});$('to').onchange=e=>changePair({...p,to:e.target.value})};$('swap').onclick=()=>{const n=parseAmount(amountText),out=n===null?null:convert(p,n);if(out)amountText=String(Number(out.result.toPrecision(12)));changePair({...p,from:p.to,to:p.from})};
  $('amount').oninput=e=>{amountText=e.isComposing?e.target.value:groupAmountField(e.target);updateResult()};$('amount').oncompositionend=e=>{amountText=groupAmountField(e.target);updateResult()};$('favorite').onclick=()=>{const i=state.favorites.findIndex(f=>same(f,p));if(i>=0){state.favorites.splice(i,1);msg('お気に入りから削除しました。','Favorite removed.')}else{if(state.favorites.length>=MAX_FAV){msg('登録上限に達しました。','Favorite limit reached.',true);return}state.favorites.unshift({...p});msg('お気に入りに登録しました。','Favorite added.')}persist();updateResult()};
  $('copy-result').onclick=async()=>{const out=convert(p,parseAmount(amountText));if(!out)return;const val=valueText(out.result,p.cat,p.to)+' '+p.to;try{await navigator.clipboard.writeText(val);msg('コピーしました。','Copied.')}catch{msg('コピーできませんでした。','Could not copy.',true)}};
  $('save-history').onclick=()=>{const n=parseAmount(amountText),out=convert(p,n);if(!out)return;state.history.unshift({...p,amount:n,...out,at:Date.now()});state.history=state.history.slice(0,MAX_HISTORY);if(persist())msg('履歴に保存しました。','Saved to history.');else msg('端末内保存に失敗しました。','Could not persist history.',true)};
@@ -672,6 +684,35 @@ const CURRENCY_EXTRA_ALIASES={
 };
 const searchFieldsByCategory=new Map(Object.entries(CATEGORIES).map(([cat,c])=>[cat,prepareFields([cat,c.ja,c.en,...(CATEGORY_ALIASES[cat]||'').split('|')])]));
 const searchFieldsByUnit=new Map(Object.entries(CATEGORIES).flatMap(([cat,c])=>c.units.map(u=>[cat+'|'+u.id,prepareFields([u.id,u.ja,u.en,...(UNIT_ALIASES[u.id]||'').split('|'),...(cat==='currency'?(CURRENCY_EXTRA_ALIASES[u.id]||'').split('|'):[])])])));
+function currencyMatches(id,raw){
+ const q=normalize(raw);if(!q)return true;
+ const fields=searchFieldsByUnit.get('currency|'+id)||[];
+ const k=compact(q);
+ if(fields.some(f=>f.includes(q)||(k&&f.includes(k))))return true;
+ const tokens=q.split(/\s+/).filter(Boolean);
+ return tokens.length>1&&tokens.every(token=>{const c=compact(token);return fields.some(f=>f.includes(token)||(c&&f.includes(c)))});
+}
+function currencyChoices(raw){return CURRENCIES.filter(c=>currencyMatches(c.id,raw))}
+function currencyPickerOptions(raw,selected){
+ return currencyChoices(raw).map(u=>'<button type="button" class="currency-choice" data-currency="'+esc(u.id)+'"'+(u.id===selected?' aria-current="true"':'')+'><span>'+esc(labelUnit('currency',u.id))+'</span>'+(u.id===selected?'<span class="check" aria-hidden="true">✓</span>':'')+'</button>').join('')||'<p class="empty">'+t('一致する通貨がありません。','No matching currencies.')+'</p>';
+}
+function openCurrencyPicker(field){
+ const dialog=$('currency-dialog');if(dialog.open||state.pair.cat!=='currency')return;
+ const selected=state.pair[field];
+ const title=field==='from'?t('換算元の通貨','From currency'):t('換算先の通貨','To currency');
+ dialog.innerHTML='<h2 id="currency-title" tabindex="-1" autofocus>'+title+'</h2><div class="searchwrap"><input id="currency-search" type="text" inputmode="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="'+t('通貨・国名を検索','Search currency or country')+'" aria-label="'+t('通貨・国名を検索','Search currency or country')+'"><button type="button" id="currency-clear" aria-label="'+t('検索をクリア','Clear search')+'">×</button></div><div id="currency-list" class="currency-list" aria-label="'+t('通貨一覧','Currencies')+'"></div><button type="button" class="full" id="currency-cancel">'+t('キャンセル','Cancel')+'</button>';
+ const input=$('currency-search'),list=$('currency-list'),viewport=window.visualViewport;
+ function renderChoices(){list.innerHTML=currencyPickerOptions(input.value,selected);list.scrollTop=0}
+ function fitPicker(){const h=viewport?viewport.height:window.innerHeight,top=viewport?viewport.offsetTop:0;dialog.style.setProperty('--picker-vh',h+'px');dialog.style.setProperty('--picker-center',(top+h/2)+'px')}
+ dialog.addEventListener('close',()=>{viewport?.removeEventListener('resize',fitPicker);viewport?.removeEventListener('scroll',fitPicker);window.removeEventListener('resize',fitPicker)},{once:true});
+ input.oninput=renderChoices;input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const found=currencyChoices(input.value);if(found.length===1)choose(found[0].id)}};
+ $('currency-clear').onclick=()=>{input.value='';renderChoices();input.focus()};
+ function choose(id){if(!CURRENCIES.some(u=>u.id===id))return;dialog.close();if(id!==selected)changePair({...state.pair,[field]:id})}
+ list.onclick=e=>{const button=e.target.closest('[data-currency]');if(button)choose(button.dataset.currency)};
+ $('currency-cancel').onclick=()=>dialog.close();
+ renderChoices();fitPicker();dialog.showModal();$('currency-title').focus({preventScroll:true});
+ viewport?.addEventListener('resize',fitPicker);viewport?.addEventListener('scroll',fitPicker);window.addEventListener('resize',fitPicker);
+}
 function matches(p){
  const q=normalize(query);if(!q)return true;
  const fields=[...searchFieldsByCategory.get(p.cat),...searchFieldsByUnit.get(p.cat+'|'+p.from),...searchFieldsByUnit.get(p.cat+'|'+p.to)];
